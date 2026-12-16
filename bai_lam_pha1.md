@@ -3,7 +3,7 @@
 - **Mã đề:** 06
 - **Họ tên:** Nguyễn Thiên Phú
 - **Lớp:** HCM-KS25-CNTT6
-- **Link repository:**
+- **Link repository:** https://github.com/HCM-KS25-CNTT6-IT301/HCM-KS25-CNTT6_CTDL-GT_H01.git
 - **Hệ điều hành (Windows/macOS):** Windows
 - **Phiên bản Python (gõ `python --version`):** Python 3.14.5
 
@@ -26,7 +26,7 @@
 
 > Chấm trực tiếp trên file fitzone/lich_tap.py.
 
-- [ ] huy_tap
+- [X] huy_tap
 - [ ] hoan_tac
 
 ## 4.4. Nút Làm lại

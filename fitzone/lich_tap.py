@@ -36,23 +36,28 @@ class LichTap:
     def dat_tap(self, ma_hoi_vien):
         """Có sẵn phần đặt lịch (làm mẫu cho Mục 4.3): thêm mã hội viên vào cuối danh sách, ghi ("dat", ma_hoi_vien).
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
-        self.ds_tap.append(ma_hoi_vien)
-        self._lich_su.push(("dat", ma_hoi_vien))
-        # HOAN_THIEN (Mục 4.4)
+        for i, val in self.ds_tap:
+            if val == ma_hoi_vien:
+                self.ds_tap.append(ma_hoi_vien)
+                self._lich_su.push(("dat", ma_hoi_vien))
+                return True
+            return False
 
     def huy_tap(self, ma_hoi_vien):
         """Huỷ lần xuất hiện đầu tiên của ma_hoi_vien, ghi ("huy", ma_hoi_vien, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
-        # HOAN_THIEN
-        pass
-
+        for i, val in self.ds_tap:
+            if val == ma_hoi_vien:
+                self.ds_tap.remove(val)
+                self._lich_su.push("huy", ma_hoi_vien, i)
+                return True
+            return False
+            
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã hội viên.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        # HOAN_THIEN
-        pass
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tap (không gọi dat_tap, huy_tap),
