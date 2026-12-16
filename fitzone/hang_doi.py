@@ -44,7 +44,7 @@ class LinkedQueue:
         else:
             self.tail.next = new_node
             self.tail = new_node
-        self.size +=1
+        self._size +=1
             
 
     def dequeue(self):
@@ -54,7 +54,7 @@ class LinkedQueue:
             raise IndexError("Hàng đợi rỗng")
         value = self.head.value
         self.head = self.head.next
-        self.size -= 1
+        self._size -= 1
         if self.head == None:
             self.tail =None
             return value
@@ -62,10 +62,34 @@ class LinkedQueue:
         
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Hội viên có mã hội viên value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        # Duyệt từ đầu hàng, vừa đi vừa nhớ node đứng trước
+        truoc = None
+        hien_tai = self.head
+        while hien_tai is not None and hien_tai.value != value:
+            truoc = hien_tai
+            hien_tai = hien_tai.next
+
+        # Duyệt hết hàng mà không thấy (kể cả hàng rỗng): giữ nguyên hàng
+        if hien_tai is None:
+            return False
+
+        # Gỡ node hien_tai khỏi hàng
+        if truoc is None:
+            # Node cần xoá là node đầu hàng
+            self.head = hien_tai.next
+        else:
+            # Node ở giữa hoặc cuối: cho node trước nối bỏ qua hien_tai
+            truoc.next = hien_tai.next
+
+        # Nếu xoá đúng node cuối thì tail lùi về node đứng trước
+        # (hàng chỉ có 1 phần tử thì truoc là None nên tail cũng về None)
+        if hien_tai is self.tail:
+            self.tail = truoc
+
+        self._size -= 1
+        return True
